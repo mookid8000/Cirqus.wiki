@@ -13,7 +13,7 @@ because - as I said before - events are the only thing that is actually persiste
 
 ### So how do we do that?
 
-At the moment, we know of no better way than to use the Emit/Apply pattern. With this pattern, we ensure that the aforementioned properties hold, while still providing a _fairly tolerable**(o)**_ experience for the programmer.
+At the moment, we know of no better way than to use the Emit/Apply pattern. With this pattern, we ensure that the aforementioned properties hold, while still providing a _fairly tolerable_ **(1)** experience for the programmer.
 
 This is how it's done:
 
@@ -110,4 +110,4 @@ so that an appropriate `BeetrootCompletelyCrushed` is emitted when the stamina i
 
 ***
 
-**(o)** "Fairly tolerable" - these things can of course be discussed, and object-oriented purists might be put off by the need for writing frameworky methods inside of their domain models, but I say: **Chill down** - _all software is just a big hack, hack on hack on hack even_, and what seems unattractive to you might be an invaluable solver of business problem to others... so while you're moaning and grumbling, I'm off solving the next business problem with my hacks.
+**(1)** "Fairly tolerable" - these things can of course be discussed, and object-oriented purists might be put off by the need for writing frameworky methods inside of their domain models, but I say: **Chill down** - _all software is just a big hack, hack on hack on hack even_, and what seems unattractive to you might be an invaluable solver of business problem to others... so while you're moaning and grumbling, I'm off solving the next business problem with my hacks.
