@@ -108,6 +108,12 @@ Since we must never emit an event as a consequence of another event, we take adv
 
 so that an appropriate `BeetrootCompletelyCrushed` is emitted when the stamina is no longer greater than zero.
 
+### Conclusiong
+
+The Emit/Apply Pattern enables rich domain models with complicated logic to be built from events and to reflect all work in the form of events, while still providing a useful state snapshot that can be utilized in computations and logic.
+
+Combined with a framework that takes care of event application and all the other stuff around the aggregate root, this provides a super powerful model for creating event-driven models.
+
 ***
 
 **(1)** "Fairly tolerable" - these things can of course be discussed, and object-oriented purists might be put off by the need for writing frameworky methods inside of their domain models, but I say: **Chill down** - _all software is just a big hack, hack on hack on hack even_, and what seems unattractive to you might be an invaluable solver of business problem to others... so while you're moaning and grumbling, I'm off solving the next business problem with my hacks.
