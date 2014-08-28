@@ -20,6 +20,7 @@ And then the following concrete types should be described:
 
 * [[MsSqlEventStore]]
 * [[MongoDbEventStore]]
+* [[PostgreSqlEventStore]]
 * [[DefaultAggregateRootRepository]]
 * [[BasicEventDispatcher]]
   * [[MsSqlViewManager]]
