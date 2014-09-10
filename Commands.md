@@ -33,3 +33,25 @@ and in order to represent the JSON command shown above, we might instantiate it 
     };
 
 This is basically what there is to the "command" concept.
+
+### How is that useful?
+
+Commands are basically a chunk of data that represents a function call, but the chunk of data has the advantage that it can be serialized, saved, and transferred back and forth between processes, etc.
+
+### Commands with Cirqus
+
+It's easy to create a command with Cirqus - just create a class derived off of the abstract `Command` class:
+
+    public class DoWhatever : Command
+    {
+        public int A { get; set; }
+        public int[] B { get; set; }
+        public string C { get; set; }
+
+        public override void Execute(ICommandContext context)
+        {
+            // do stuff in here
+        }
+    }
+
+As you can see, you'll be forced to implement the abstract `Execute` method when you create a new command - this is where you'll put some code that is executed when the command is processed.
