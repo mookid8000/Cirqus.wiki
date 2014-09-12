@@ -13,6 +13,6 @@ Creating an aggregate root with Cirqus is easy - you just create a class that in
 The `AggregateRoot` base class will bring a couple of useful things with it:
 
 * An `Id` property - since all aggregate roots must be uniquely addressable, they will have a globally unique ID. This is corroborated by the fact that the `Id` property is a `Guid`.
-* An `Emit` method - the root must only change itself by using the [Emit-Apply-Pattern], and to do that the root must use the `Emit` method.
+* An `Emit` method - the root must only change itself by using the [Emit Apply Pattern], and to do that the root must use the `Emit` method.
 
 and then, internally, it keeps track of some stuff regarding events and sequence numbers.
