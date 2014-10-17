@@ -55,3 +55,9 @@ It's easy to create a command with Cirqus - just create a class derived off of t
     }
 
 As you can see, you'll be forced to implement the abstract `Execute` method when you create a new command - this is where you'll put some code that is executed when the command is processed.
+
+In the `Execute` method, you have access to an `ICommandContext` which can be used to `Load` an aggregate root, i.e. like so:
+
+    var root = context.Load<SomeRoot>(aggregateRootId);
+
+When you do this via the command context, an aggregate root instance will be handed to you - either one that has been "hydrated" by applying all of the previously emitted events, or a freshly created instance.
