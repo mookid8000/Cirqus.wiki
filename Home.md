@@ -22,7 +22,7 @@ And then the following concrete types should be described:
 * [[MongoDbEventStore]]
 * [[PostgreSqlEventStore]]
 * [[DefaultAggregateRootRepository]]
-* [[BasicEventDispatcher]]
+* [[ViewManagerEventDispatcher]]
   * [[MsSqlViewManager]]
   * [[MongoDbViewManager]]
   * [[EntityFrameworkViewManager]]
