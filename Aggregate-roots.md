@@ -16,3 +16,11 @@ The `AggregateRoot` base class will bring a couple of useful things with it:
 * An `Emit` method - the root must only change itself by using the [[Emit Apply Pattern]], and to do that the root must use the `Emit` method.
 
 and then, internally, it keeps track of some stuff regarding events and sequence numbers.
+
+### How do I create an instance?
+
+Creating an instance of an aggregate root is easy: Send a command to it!
+
+In the `Execute` method of a command, when you load an aggregate root instance that does not already exist (i.e. has had events emitted with its aggregate root ID), you will get a freshly created aggregate root instance. 
+
+In other words: You create a new instance by coming up with a `Guid.NewGuid()` and start addressing the root with commands.
