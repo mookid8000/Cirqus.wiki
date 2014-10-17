@@ -2,7 +2,7 @@ An aggregate root is an important kind of object that can work independently of 
 
 All interaction with the aggregate _goes through the aggregate root_, thus allowing the root to function as a facade to whatever is going on beneath it, providing a nice encapsulated way of modeling things.
 
-This way, aggregate can & must function as a _consistency barrier_, making sure that _its integrity is sustained_.
+This way, an aggregate can & must function as a _consistency barrier_, making sure that _its integrity is sustained i.e. its invariants are preserved_.
 
 Creating an aggregate root with Cirqus is easy - you just create a class that inherits from `AggregateRoot`, like so:
 
