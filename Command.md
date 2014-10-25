@@ -9,8 +9,14 @@ In order to actually do something in Cirqus, you need to map a command to some a
 As you can see, you will have to implement the abstract `Execute` method if you do it this way. Let's take a more realistic example: a `CreateNewTodoList` command:
 
     public void CreateNewTodoList : Command {
-        public Guid TodoListId { get; set; }
-        public string Title { get; set; }
+        public CreateNewTodoList(Guid todoListId, string title)
+        {
+            TodoListId = todoListId;
+            Title = title;
+        }
+
+        public Guid TodoListId { get; private set; }
+        public string Title { get; private set; }
 
         public override void Execute(ICommandContext context) {
             var todoList = context.Load<TodoList>(TodoListId);
@@ -20,3 +26,21 @@ As you can see, you will have to implement the abstract `Execute` method if you 
     }
 
 As you can see, we can use the `ICommandContext` passed into the `Execute` method to load aggregate roots by their ID - and by "load" we mean: an instance will be newed up, and all previously saved events for that aggregate root ID will be applied to the instance before it gets handed to you.
+
+This way of executing commands is pretty generic, and you can safely load multiple aggregate roots and have them emit events, which will all be committed in the same unit of work.
+
+Since DDD recommends that a unit of work encompasses only on single aggregate, there's a special command for that scenario: `Command<TAggregateRoot>`. By deriving off of the generic command class, the `CreateNewTodoList` command can be rewritten to this:
+
+    public void CreateNewTodoList : Command<TodoList> {
+        public CreateNewTodoList(Guid todoListId, string title) : base(todoListId) {
+            Title = title;
+        }
+
+        public string Title { get; private set; }
+
+        public override void Execute(TodoList todoList) {
+            todoList.AssignTitle(Title);
+        }
+    }
+
+which makes it more explicit that this command address one single aggregate root instance.
