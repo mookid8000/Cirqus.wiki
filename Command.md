@@ -29,10 +29,11 @@ As you can see, we can use the `ICommandContext` passed into the `Execute` metho
 
 This way of executing commands is pretty generic, and you can safely load multiple aggregate roots and have them emit events, which will all be committed in the same unit of work.
 
-Since DDD recommends that a unit of work encompasses only on single aggregate, there's a special command for that scenario: `Command<TAggregateRoot>`. By deriving off of the generic command class, the `CreateNewTodoList` command can be rewritten to this:
+Since DDD recommends that a unit of work encompasses only on single aggregate, there's a special command base class for those scenarios: `Command<TAggregateRoot>`. By deriving off of the generic command class, the `CreateNewTodoList` command can be rewritten to this:
 
     public void CreateNewTodoList : Command<TodoList> {
-        public CreateNewTodoList(Guid todoListId, string title) : base(todoListId) {
+        public CreateNewTodoList(Guid todoListId, string title) 
+            : base(todoListId) {
             Title = title;
         }
 
