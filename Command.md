@@ -1,6 +1,6 @@
 In order to actually do something in Cirqus, you need to map a command to some actual method calls on one or more aggregate roots. The most basic way of doing that, is to create a command derived from the abstract `Command` class, like so:
 
-    public void DoStuff : Command {
+    public class DoStuff : Command {
         public override void Execute(ICommandContext context) {
             // do stuff in here
         }
@@ -8,7 +8,7 @@ In order to actually do something in Cirqus, you need to map a command to some a
 
 As you can see, you will have to implement the abstract `Execute` method if you do it this way. Let's take a more realistic example: a `CreateNewTodoList` command:
 
-    public void CreateNewTodoList : Command {
+    public class CreateNewTodoList : Command {
         public CreateNewTodoList(Guid todoListId, string title)
         {
             TodoListId = todoListId;
@@ -31,7 +31,7 @@ This way of executing commands is pretty generic, and you can safely load multip
 
 Since DDD recommends that a unit of work encompasses only on single aggregate, there's a special command base class for those scenarios: `Command<TAggregateRoot>`. By deriving off of the generic command class, the `CreateNewTodoList` command can be rewritten to this:
 
-    public void CreateNewTodoList : Command<TodoList> {
+    public class CreateNewTodoList : Command<TodoList> {
         public CreateNewTodoList(Guid todoListId, string title) 
             : base(todoListId) {
             Title = title;
