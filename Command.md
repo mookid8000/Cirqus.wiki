@@ -19,21 +19,21 @@ As you can see, you will have to implement the abstract `Execute` method if you 
         public string Title { get; private set; }
 
         public override void Execute(ICommandContext context) {
-            var todoList = context.Load<TodoList>(TodoListId);
+            var todoList = context.Create<TodoList>(TodoListId.ToString());
 
             todoList.AssignTitle(Title);
         }
     }
 
-As you can see, we can use the `ICommandContext` passed into the `Execute` method to load aggregate roots by their ID - and by "load" we mean: an instance will be newed up, and all previously saved events for that aggregate root ID will be applied to the instance before it gets handed to you.
+As you can see, we can use the `ICommandContext` passed into the `Execute` method to create and load aggregate roots by their ID - and by "load" we mean: an instance will be newed up, and all previously saved events for that aggregate root ID will be applied to the instance before it gets handed to you.
 
 This way of executing commands is pretty generic, and you can safely load multiple aggregate roots and have them emit events, which will all be committed in the same unit of work.
 
-Since DDD recommends that a unit of work encompasses only on single aggregate, there's a special command base class for those scenarios: `Command<TAggregateRoot>`. By deriving off of the generic command class, the `CreateNewTodoList` command can be rewritten to this:
+Since DDD recommends that a unit of work encompasses only one single aggregate root, there's a special command base class for those scenarios: `Command<TAggregateRoot>`. By deriving off of the generic command class, the `CreateNewTodoList` command can be rewritten to this:
 
     public class CreateNewTodoList : Command<TodoList> {
         public CreateNewTodoList(Guid todoListId, string title) 
-            : base(todoListId) {
+            : base(todoListId.ToString()) {
             Title = title;
         }
 
