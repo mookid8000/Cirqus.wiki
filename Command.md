@@ -1,6 +1,6 @@
-In order to actually do something in Cirqus, you need to map a command to some actual method calls on one or more aggregate roots. The most basic way of doing that, is to create a command derived from the abstract `Command` class, like so:
+In order to actually do something in Cirqus, you need to map a command to some actual method calls on one or more aggregate roots. The most basic way of doing that(*), is to create a command derived from the abstract `ExecutableCommand` class, like so:
 
-    public class DoStuff : Command {
+    public class DoStuff : ExecutableCommand {
         public override void Execute(ICommandContext context) {
             // do stuff in here
         }
@@ -8,7 +8,7 @@ In order to actually do something in Cirqus, you need to map a command to some a
 
 As you can see, you will have to implement the abstract `Execute` method if you do it this way. Let's take a more realistic example: a `CreateNewTodoList` command:
 
-    public class CreateNewTodoList : Command {
+    public class CreateNewTodoList : ExecutableCommand {
         public CreateNewTodoList(Guid todoListId, string title)
         {
             TodoListId = todoListId;
@@ -45,3 +45,20 @@ Since DDD recommends that a unit of work encompasses only one single aggregate r
     }
 
 which makes it more explicit that this command address one single aggregate root instance.
+
+> "The most basic way of doing that, is to create a command derived from the abstract `ExecutableCommand` class (...)"
+
+This is not entirely true - you _can_ use the ultimate base command, `Command`, but that requires you to manually map the command to a function by using the command mapper:
+
+	var mappings = new CommandMappings()
+		.Map<SomeCommand>((context, command) => {
+			context.Load<SomeRoot>(command.SomeRootId).DoStuff();
+		})
+		.Map<AnotherCommand((context, command) => {
+			context.Load<AnotherRoot>(command.AnotherRootId).DoStuff();
+		});
+
+	CommandProcessor.With()
+		.(...)
+		.Options(o => o.AddCommandMappings(mappings))
+		.(...)
