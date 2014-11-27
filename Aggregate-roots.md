@@ -12,7 +12,7 @@ Creating an aggregate root with Cirqus is easy - you just create a class that in
 
 The `AggregateRoot` base class will bring a couple of useful things with it:
 
-* An `Id` property - since all aggregate roots must be uniquely addressable, they will have a globally unique ID. This is corroborated by the fact that the `Id` property is a `Guid`.
+* An `Id` property - since all aggregate roots must be uniquely addressable, they will have a globally unique ID. The ID is a `string` which enables you to come up with suitable ID schemes for various types, like e.g. `"customer/324"` and `"case/ab678"`.
 * An `Emit` method - the root must only change itself by using the [[Emit Apply Pattern]], and to do that the root must use the `Emit` method.
 
 and then, internally, it keeps track of some stuff regarding events and sequence numbers.
@@ -23,4 +23,18 @@ Creating an instance of an aggregate root is easy: Send a command to it!
 
 In the `Execute` method of a command, when you load an aggregate root instance that does not already exist (i.e. has had events emitted with its aggregate root ID), you will get a freshly created aggregate root instance. 
 
-In other words: You create a new instance by coming up with a `Guid.NewGuid()` and start addressing the root with commands.
+In other words: You create a new instance by coming up with an ID and start addressing the root with commands.
+
+You also have the option of being more explicit about the creation if you use the `Command` base class - e.g. like this:
+
+    public class CreateNewRoot : Command
+    {
+        public string RootId { get; set; }
+
+        public override void Execute(ICommandContext context)
+        {
+            context.Create<Root>(RootId); //< throws if the root already exists!
+        }
+    }
+
+but it should be noted that the root is _considered as existent if it has emitted an event_ - this also means that, in this case, the only way that the `context.Create` call will actually have an effect, is when the `Created` method of the aggregate root has been overridden to emit an event.
