@@ -40,9 +40,9 @@ Commands are basically a chunk of data that represents a function call, but the 
 
 ### Commands with Cirqus
 
-It's easy to create a command with Cirqus - just create a class derived off of the abstract `Command` class:
+It's easy to create a command with Cirqus - just create a class derived off of the abstract `ExecutableCommand` class:
 
-    public class DoWhatever : Command
+    public class DoWhatever : ExecutableCommand
     {
         public int A { get; set; }
         public int[] B { get; set; }
