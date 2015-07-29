@@ -44,7 +44,7 @@ Since DDD recommends that a unit of work encompasses only one single aggregate r
         }
     }
 
-which makes it more explicit that this command address one single aggregate root instance.
+which makes it more explicit that this command address one single aggregate root instance. Please note that deriving off of the generic `Command<SomeRoot>` will create/update as needed, depending on whether an instance already exists.
 
 ---------
 
