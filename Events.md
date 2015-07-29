@@ -6,7 +6,7 @@ With Cirqus, events must be derived from the `DomainEvent` class, which brings w
 
 An example could be this:
 
-    public class SomethingBadHappened : DomainEvent {
+    public class SomethingBadHappened : DomainEvent<SomeRoot> {
         public double BadnessFactor { get; set; }
     }
 
