@@ -46,7 +46,9 @@ Since DDD recommends that a unit of work encompasses only one single aggregate r
 
 which makes it more explicit that this command address one single aggregate root instance.
 
-> "The most basic way of doing that, is to create a command derived from the abstract `ExecutableCommand` class (...)"
+---------
+
+(*) "The most basic way of doing that, is to create a command derived from the abstract `ExecutableCommand` class (...)"
 
 This is not entirely true - you _can_ use the ultimate base command, `Command`, but that requires you to manually map the command to a function by using the command mapper:
 
