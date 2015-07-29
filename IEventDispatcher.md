@@ -13,4 +13,4 @@ You can easily dispatch events somewhere else by using the `.EventDispatcher` pa
 
 where `views` is an `IViewManager[]`. Currently, `IViewManager` implementations exist for SQL Server, MongoDB, and more.
 
-You can read more about the view manager event dispatcher [here][ViewManagerEventDispatcher].
+You can read more about the view manager event dispatcher [[here][ViewManagerEventDispatcher]].
