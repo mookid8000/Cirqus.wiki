@@ -19,15 +19,11 @@ and then, internally, it keeps track of some stuff regarding events and sequence
 
 ### How do I create an instance?
 
-Creating an instance of an aggregate root is easy: Send a command to it!
+You create a new aggregate root instance either by calling `Create<ThatRoot>("an ID")` on the `ICommandContext` handed to you in a `Command` or an `ExecutableCommand`, simply by executing a `Command<ThatRoot>` (which will create/update as needed), or, finally, you can create an instance from within another aggregate root by calling `Create<ThatOtherRoot>("another ID")` on the `AggregateRoot` base class.
 
-In the `Execute` method of a command, when you load an aggregate root instance that does not already exist (i.e. has had events emitted with its aggregate root ID), you will get a freshly created aggregate root instance. 
+For example like this in an `ExecutableCommand`:
 
-In other words: You create a new instance by coming up with an ID and start addressing the root with commands.
-
-You also have the option of being more explicit about the creation if you use the `Command` base class - e.g. like this:
-
-    public class CreateNewRoot : Command
+    public class CreateNewRoot : ExecutableCommand
     {
         public string RootId { get; set; }
 
