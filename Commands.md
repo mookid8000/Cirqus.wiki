@@ -40,7 +40,7 @@ Commands are basically a chunk of data that represents a function call, but the 
 
 ### Commands with Cirqus
 
-It's easy to create a command with Cirqus - just create a class derived off of the abstract `ExecutableCommand` class:
+It's easy to create a command with Cirqus - just create a command derived off of the abstract `Command` class. This is the most basic command, and in most situations it's easier to derive off of the abstract `ExecutableCommand` class because it contains its own mapping to one or more operations in the domain (via the `Execute` method implementation):
 
     public class DoWhatever : ExecutableCommand
     {
@@ -56,8 +56,22 @@ It's easy to create a command with Cirqus - just create a class derived off of t
 
 As you can see, you'll be forced to implement the abstract `Execute` method when you create a new command - this is where you'll put some code that is executed when the command is processed.
 
-In the `Execute` method, you have access to an `ICommandContext` which can be used to `Load` an aggregate root, i.e. like so:
+In the `Execute` method, you have access to an `ICommandContext` which can be used to `Create`, `Load`, and `TryLoad` aggregate root instances, i.e. like so:
 
     var root = context.Load<SomeRoot>(aggregateRootId);
 
-When you do this via the command context, an aggregate root instance will be handed to you - either one that has been "hydrated" by applying all of the previously emitted events, or a freshly created instance.
+When you do this via the command context, an aggregate root instance will be handed to you - in this case, since we're using `Load`, an exception will be thrown if the instance does not already exist.
+
+If your command targets one specific aggregate root instance, and if you don't care whether an instance already exists, you can use the generic `Command<TAggregateRoot>` type like so:
+
+    public class MyCommand : Command<SomeRoot>
+    {
+        public MyCommand(string aggregateRootId) : base(aggregateRootId) {}
+
+        public override void Execute(SomeRoot someRoot)
+        {
+            someRoot.DoStuff();
+        }
+    }
+
+which will either load an existing instance or create it for you.
