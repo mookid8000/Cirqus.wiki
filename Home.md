@@ -36,6 +36,7 @@ And then the following concrete types should be described:
 ### Basic concepts
 
 * [[Getting started]]
+* [[Configuration]]
 * [[Aggregate roots]]
 * [[Events]]
 * [[Commands]]
