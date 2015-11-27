@@ -1,4 +1,4 @@
-All you need to configure is the Command Processor, you use it configure every aspect of Cirqus. The fluent configuration API is very extensive, but you don't need to know every possible configuration option to get started.
+All you need to configure is the Command Processor, you use it to configure every aspect of Cirqus. The fluent configuration API is very extensive, but you don't need to know every possible configuration option to get started.
 
 The configuration of Cirqus has to happen exactly once and the processor should then globally be available. One possibility is to use dependency injection to make this happen. In a web application, the configuration is best put in `Application_Start` in *Global.asax.cs* or a method called by `Application_Start`.
 
