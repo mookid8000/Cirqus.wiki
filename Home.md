@@ -39,6 +39,7 @@ And then the following concrete types should be described:
 * [[Configuration]]
 * [[Aggregate roots]]
 * [[Events]]
+* [[Emit Apply Pattern]]
 * [[Commands]]
   * [[Command Processor]]
 * [[Views]]
