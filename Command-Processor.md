@@ -1,4 +1,7 @@
-The _Command Processor_ is what makes Cirqus work. It contains all the settings and essential components of Cirqus.
+The _Command Processor_ is what makes Cirqus work. It contains all the settings and essential components of Cirqus. As you could guess, the command processor processes commands. Like so:
+
+    var result = processor.ProcessCommand(new MyCommand(someArguments));
+    bool success = result.EventsWereEmitted;
 
 ## Components
 
@@ -7,3 +10,7 @@ The _Command Processor_ is what makes Cirqus work. It contains all the settings 
 The event store stores and retrieves the events. Cirqus offers integrations with several kinds of persistence: SQL Server, MongoDB... You can choose where you want to store your events.
 
 See [[Event store]] for examples and details.
+
+### Logging
+
+Cirqus has some options that lets you log all of its actions. Take a look at [[Logging]] to learn how to configure them.
