@@ -14,7 +14,7 @@
 ## Advanced concepts
 
 * [[Event store]]
-* [[Logging]]
+* [[Logging and profiling]]
 * [[Event dispatcher]]
 * [[Repository]]
 * [[Caching]] (snapshots)
