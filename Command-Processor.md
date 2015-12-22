@@ -11,6 +11,6 @@ The event store stores and retrieves the events. Cirqus offers integrations with
 
 See [[Event store]] for examples and details.
 
-### Logging
+### Logging and profiling
 
-Cirqus has some options that lets you log all of its actions. It also allows you to profile the hydration of [Aggregate roots]. Take a look at [[Logging and profiling]] to learn how to configure them.
+Cirqus has some options that lets you log all of its actions. It also allows you to profile the hydration of [[Aggregate roots]]. Take a look at [[Logging and profiling]] to learn how to configure them.
