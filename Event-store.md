@@ -2,7 +2,10 @@ The event store is a key part of Cirqus. It is configured with the [[Command Pro
 
 ## IEventStore
 
-Requirements for an event store are modest: It needs to be able to save an event batch (i.e. one or more events) atomically, and it needs to be able to guard two constraints: 1) (aggregate root ID, sequence number) for each event is unique, and 2) (global sequence number) for each event is unique.
+Requirements for an event store are modest: It needs to be able to save an event batch (i.e. one or more events) atomically, and it needs to be able to guard two constraints:
+
+1. (aggregate root ID, sequence number) for each event is unique
+1. (global sequence number) for each event is unique.
 
 While these are the most basic requirements, it's more fun to use an event store if it is capable of efficiently retrieving (preferably by streaming them) events
 
