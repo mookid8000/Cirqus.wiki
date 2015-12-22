@@ -13,9 +13,9 @@
 
 ## Advanced concepts
 
-* [[Event stores]]
+* [[Event store]]
 * [[Event dispatcher]]
-* [[Repositories]]
+* [[Repository]]
 * [[Caching]] (snapshots)
 
 ## Integrations
