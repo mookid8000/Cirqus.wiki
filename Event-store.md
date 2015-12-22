@@ -6,8 +6,8 @@ Requirements for an event store are modest: It needs to be able to save an event
 
 While these are the most basic requirements, it's more fun to use an event store if it is capable of efficiently retrieving (preferably by streaming them) events
 
-    ordered by global sequence number from a specific global sequence number and on (this is what the views/projections will usually do)
-    ordered by sequence number for a specific aggregate root ID and a specific sequence number and on (this is used to hydrate aggregate root instances for command processing and when inspected from views)
+* ordered by global sequence number from a specific global sequence number and on (this is what the views/projections will usually do)
+* ordered by sequence number for a specific aggregate root ID and a specific sequence number and on (this is used to hydrate aggregate root instances for command processing and when inspected from views)
 
 which all of the current event store implementations are perfectly capable of doing.
 
