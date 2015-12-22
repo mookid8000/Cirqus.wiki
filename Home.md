@@ -1,7 +1,5 @@
 # Cirqus
 
-> We apologize for the lack of content on the wiki - there will be proper documentation in here some time in the future, we promise!
-
 Cirqus by [d60](http://www.d60.dk/) is a simple but powerful event sourcing and CQRS framework for .NET. It handles all aspects of [CQRS](http://martinfowler.com/bliki/CQRS.html) and is the ideal tool for [domain driven design](http://dddcommunity.org/learning-ddd/what_is_ddd/).
 
 Install the nuget package [d60.Cirqus](https://www.nuget.org/packages/d60.Cirqus/) and check out our [[Getting started]] page or select one of the pages to get in-depth guidance on a specific topic.
