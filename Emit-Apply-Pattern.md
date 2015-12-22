@@ -1,19 +1,17 @@
-_Don't know if this pattern has been described anywhere, but here goes..._
-
-When you're working with event sourcing and a rich domain model centered around aggregate roots, you and your code needs to satisfy the following properties:
+When you're working with event sourcing and a rich domain model centered around aggregate roots, you and your code need to satisfy the following conditions:
 
 * Performing actions in the domain results in emitting one or more events
-* Those events are collected _and is the only thing that is actually persisted_
+* Those events are collected _and are the only things that are actually persisted_
 
 and it follows from this that
 
-* Your domain needs to be able to rebuild its state from events
+* Your domain needs to be able to rebuild its state completely and solely from events
 
-because - as I said before - events are the only thing that is actually persisted.
+because events are the only thing that are actually persisted.
 
-### So how do we do that?
+## So how do we do that?
 
-At the moment, we know of no better way than to use the Emit/Apply pattern. With this pattern, we ensure that the aforementioned properties hold, while still providing a _fairly tolerable_ **(1)** experience for the programmer.
+At the moment, we know of no better way than to use the Emit/Apply pattern. With this pattern, we ensure that the aforementioned conditions hold, while still providing a tolerable experience for the programmer.
 
 This is how it's done:
 
@@ -26,7 +24,7 @@ This is how it's done:
 
 This way, a framework is free to create a fresh instance of an aggregate root and apply any number of the previously emitted events in order to make the aggregate root reflect _any point in time_.
 
-### Show me
+## Show me
 
 With Cirqus, you do it like this - create an aggregate root by creating a class that is derived off of `AggregateRoot`, like this:
 
@@ -53,7 +51,7 @@ and we must declare an appropriate domain event in order to be able to do this:
         public decimal SquashingDegree { get; set; }
     }
 
-If you run the program we have so far with Cirqus, you'll get an error that tells you that you cannoty emit events of a particular type from an aggregate root unless you state your intent by implementing an appropriate `IEmit<>` interface - in this case, we must do it like this:
+If you run the program we have so far with Cirqus, you'll get an error that tells you that you cannot emit events of a particular type from an aggregate root unless you state your intent by implementing an appropriate `IEmit<>` interface - in this case, we must do it like this:
 
     public class Beetroot : AggregateRoot, IEmit<BeetrootSquashed> {
         public void Squash(decimal howMuch) { 
@@ -112,8 +110,4 @@ so that an appropriate `BeetrootCompletelyCrushed` is emitted when the stamina i
 
 The Emit/Apply Pattern enables rich domain models with complicated logic to be built from events and to reflect all work in the form of events, while still providing a useful state snapshot that can be utilized in computations and logic.
 
-Combined with a framework that takes care of event application and all the other stuff around the aggregate root, this provides a super powerful model for creating event-driven models.
-
-***
-
-**(1)** "Fairly tolerable" - these things can of course be discussed, and object-oriented purists might be put off by the need for writing frameworky methods inside of their domain models, but I say: **Chill down** - _all software is just a big hack, hack on hack on hack even_, and what seems unattractive to you might be an invaluable solver of business problem to others... so while you're moaning and grumbling, I'm off solving the next business problem with my hacks.
+Combined with a framework that takes care of event application and all the other stuff around the aggregate root, this provides a powerful model for creating event-driven models.
