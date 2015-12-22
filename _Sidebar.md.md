@@ -35,7 +35,7 @@
 * [[MongoDB]]
 * [[Hybrid DB]]
 
-### Logging
+### Logging and profiling
 
 * [[NLog]]
 * [[Serilog]]
