@@ -106,7 +106,7 @@ Since we must never emit an event as a consequence of another event, we take adv
 
 so that an appropriate `BeetrootCompletelyCrushed` is emitted when the stamina is no longer greater than zero.
 
-### Conclusion
+## Conclusion
 
 The Emit/Apply Pattern enables rich domain models with complicated logic to be built from events and to reflect all work in the form of events, while still providing a useful state snapshot that can be utilized in computations and logic.
 
