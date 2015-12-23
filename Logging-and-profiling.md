@@ -63,6 +63,8 @@ To configure the custom logger in the command processor, use the `Use` method.
 
 ## Profiling
 
+### Commands
+
 Profiling lets you analyze how fast Cirqus is able to hydrate an aggregate root. (So how long it takes to replay all events for an aggregate root on an empty/new aggregate root object.)
 
 You can configure a profiler with the `Options` configuration in the [[Command Processor]].
@@ -81,3 +83,18 @@ Currently, you can record data about the following operations:
 * Checking if an aggregate root with a given ID exists
 * Dispatching an event
 * Retrieving the next global sequence number
+
+### Event dispatchers
+
+Besides profiling the working of aggregate roots and commands, you can also profile the dispatching of events in an [[Event dispatcher]]. 
+
+he interface to implement is `IViewManagerProfiler`. This interface contains a single method with a view manager, an event and a timespan that lets you record how long it took to process an event in a view manager.
+
+To configure the profiler, use the fluent configuration API on the event dispatcher.
+
+    CommandProcessor.With()
+        .(...)
+        .EventDispatcher(e => {
+            e.UseViewManagerEventDispatcher(views).WithProfiler(new MyProfiler());
+        })
+        .Create();
