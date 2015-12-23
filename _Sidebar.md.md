@@ -16,8 +16,7 @@
 * [[Event store]]
 * [[Logging and profiling]]
 * [[Event dispatcher]]
-* [[Repository]]
-* [[Caching]] (snapshots)
+* [[Repository]] (& snapshot caching)
 
 ## Integrations
 
