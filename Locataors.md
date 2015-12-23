@@ -1,4 +1,4 @@
-When using [[ViewManagerEventDispatcher]], all views get all events, once, and in the correct order.
+When using `ViewManagerEventDispatcher` as [[Event dispatcher]], all views get all events, once, and in the correct order.
 
 This means that views managed by each `IViewManager` does not need to care about anything other than updating view instances from the events.
 
