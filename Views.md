@@ -31,6 +31,6 @@ This is what the whole cycle looks like:
 
 As you can see, the first half of the steps above are the Command-part of CQRS while the second half are the Query-part of CQRS.
 
-## The ViewLocator
+## The view locator
 
 Not every view needs every event. How should the event dispatcher know to which view managers it should send its events? Cirqus has the concept of [[Locators]] to solve that problem. A locator defines which types of event it accepts and extracts IDs from those events. Every view needs a locator. You can read more about locators in [[Locators]].
