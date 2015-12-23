@@ -37,4 +37,4 @@ To make this happen, you create a view. This view is configured to receive the e
 
 ## Still confusing?
 
-Don't worry, go back to [[Home]] and read the pages listed under *Basic concepts*.
+Don't worry, the sidebar contains a lot of documentation!
