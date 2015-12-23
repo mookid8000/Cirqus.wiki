@@ -98,3 +98,5 @@ To configure the profiler, use the fluent configuration API on the event dispatc
             e.UseViewManagerEventDispatcher(views).WithProfiler(new MyProfiler());
         })
         .Create();
+
+The method above is only available on the built-in event dispatchers.
