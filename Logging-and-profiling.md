@@ -2,7 +2,7 @@ To analyze performance and problems with Cirqus, you can use resp. profiling and
 
 ## Logging
 
-You can obtain a decent amount of information using Cirqus' logging facilities. Built-in loggers can log to the `Console` or to `Debug` (output window) and you can also set up [[MongoDB]] for logging. The first two require you to define the minimum logging level of actions that have to be logged. It's quite easy, however, to create your own logger.
+You can obtain a decent amount of information using Cirqus' logging facilities. Built-in loggers can log to the `Console` or to `Debug` (output window) and you can also set up [[MongoDB]], [[Serilog]] or [[NLog]] for logging. The first two require you to define the minimum logging level of actions that have to be logged. It's quite easy, however, to create your own logger.
 
 ### Configuration
 
@@ -100,3 +100,7 @@ To configure the profiler, use the fluent configuration API on the event dispatc
         .Create();
 
 The method above is only available on the built-in event dispatchers.
+
+#### Default profiler
+
+Cirqus comes with a default profiler for event dispatchers. It keeps track of all the time spent and the operations per event and per view manager. You can retrieve the statistics by calling `.GetStats()` on that profiler. You need to register the profiler yourself like in the example above. It's called `StandardViewManagerProfiler`.
