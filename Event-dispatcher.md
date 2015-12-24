@@ -8,13 +8,15 @@ By default, Cirqus is using the [`NullEventDispatcher`](https://github.com/d60/C
 
 You can easily dispatch events somewhere else by using the `.EventDispatcher` part of the configuration API, e.g. to a "view manager event dispatcher" (an event dispatcher that manages views) like this:
 
-    CommandProcessor.With()
-        .(...)
-        .EventDispatcher(e => {
-            e.UseViewManagerEventDispatcher(views);
-            e.UseEventDispatcher(myCustomEventDispatcher);
-        })
-        .Create();
+```C#
+CommandProcessor.With()
+    .(...)
+    .EventDispatcher(e => {
+        e.UseViewManagerEventDispatcher(views);
+        e.UseEventDispatcher(myCustomEventDispatcher);
+    })
+    .Create();
+```
 
 It's possible to configure a profiler for an event dispatcher. Take a look at [[Logging and profiling]].
 
@@ -57,23 +59,27 @@ If that is the case, the view manager event dispatcher will begin to let views c
 
 You configure the view manager event dispatcher with the `.EventDispatcher(...)` part of the configuration API, e.g. like so:
 
-    CommandProcessor.With()
-        .(...)
-        .EventDispatcher(e => e.UseViewManagerEventDispatcher(views))
-        .Create();
+```C#
+CommandProcessor.With()
+    .(...)
+    .EventDispatcher(e => e.UseViewManagerEventDispatcher(views))
+    .Create();
+```
 
 where `views` is a `IViewManager[]`. Each call to `UseViewManagerEventDispatcher` will result in a new view manager event dispatcher instance, and thus one more worker thread dedicated that the specified views.
 
 This means that you can parallelize event processing by e.g. doing this:
 
-    CommandProcessor.With()
-        .(...)
-        .EventDispatcher(e => {
-            e.UseViewManagerEventDispatcher(firstPoolOfViews);
-            e.UseViewManagerEventDispatcher(secondPoolOfViews);
-            e.UseViewManagerEventDispatcher(integrationViews);
-        })
-        .Create();
+```C#
+CommandProcessor.With()
+    .(...)
+    .EventDispatcher(e => {
+        e.UseViewManagerEventDispatcher(firstPoolOfViews);
+        e.UseViewManagerEventDispatcher(secondPoolOfViews);
+        e.UseViewManagerEventDispatcher(integrationViews);
+    })
+    .Create();
+```
 
 #### Waiting for views to catch up
 
@@ -83,37 +89,47 @@ Of course you could simulate in the UI that the action had already been performe
 
 You can wait for views on a view manager event dispatcher basis. You do it by creating a `ViewManagerWaitHandle`, which you register for the event dispatchers you want to be able to wait for, e.g. like so:
 
-    var waitHandle = new ViewManagerWaitHandle();
+```C#
+var waitHandle = new ViewManagerWaitHandle();
 
-    CommandProcessor.With()
-        .(...)
-        .EventDispatcher(e => {
-            e.UseViewManagerEventDispatcher(firstPoolOfViews).WithWaitHandle(waitHandle);
-            e.UseViewManagerEventDispatcher(secondPoolOfViews).WithWaitHandle(waitHandle);
-            e.UseViewManagerEventDispatcher(integrationViews);
-        })
-        .Create();
+var processor = CommandProcessor.With()
+    .(...)
+    .EventDispatcher(e => {
+        e.UseViewManagerEventDispatcher(firstPoolOfViews).WithWaitHandle(waitHandle);
+        e.UseViewManagerEventDispatcher(secondPoolOfViews).WithWaitHandle(waitHandle);
+        e.UseViewManagerEventDispatcher(integrationViews);
+    })
+    .Create();
+```
 
 and then when the application is running, you should get the result of processing your command:
 
-    var result = commandProcessor.ProcessCommand(someCommand);
+```C#
+var result = commandProcessor.ProcessCommand(someCommand);
+```
 
 The command processing result contains the highest global sequence number that was emitted as a consequence of executing that command.
 
 Now, with the result in hand, we can either wait for one specific view to catch up:
    
-    await waitHandle.WaitFor<SomeSpecificView>(result, timeout);
+```C#
+await waitHandle.WaitFor<SomeSpecificView>(result, timeout);
+```
 
 wait for several specific views:
 
-    await Task.WhenAll(
-        waitHandle.WaitFor<SomeSpecificView>(result, timeout),
-        waitHandle.WaitFor<AnotherSpecificView>(result, timeout)
-    );
+```C#
+await Task.WhenAll(
+    waitHandle.WaitFor<SomeSpecificView>(result, timeout),
+    waitHandle.WaitFor<AnotherSpecificView>(result, timeout)
+);
+```
 
 or simply wait for all views:
 
-    await waitHandle.WaitForAll(result, timeout);
+```C#
+await waitHandle.WaitForAll(result, timeout);
+```
 
 In all these cases, `timeout` is the maximum `TimeSpan` you want to wait. If the `timeout` is exceeded, an exception is thrown, so you should set it high enough that this only happens if errors somewhere prevent one or more views from catching up.
 
@@ -121,23 +137,27 @@ In all these cases, `timeout` is the maximum `TimeSpan` you want to wait. If the
 
 Events are processed in batches. The view is persisted only after it's done processing a batch. Usually a batch consists of all the events emitted in a single command (see [[Command]]). However, you can change the maximum amount of events per batch so that the batches of events are smaller.
 
-    CommandProcessor.With()
-        .(...)
-        .EventDispatcher(e => {
-            e.UseViewManagerEventDispatcher(firstPoolOfViews).WithMaxDomainEventsPerBatch(123);
-        })
-        .Create();
+```C#
+CommandProcessor.With()
+    .(...)
+    .EventDispatcher(e => {
+        e.UseViewManagerEventDispatcher(firstPoolOfViews).WithMaxDomainEventsPerBatch(123);
+    })
+    .Create();
+```
 
 ### Dependent view manager event dispatcher
 
 This dispatcher accepts a list of view managers on which it will depend and a list of view managers to which it will dispatch. It will then capture all the events sent to those dependent view managers and dispatch the same events to the second list of view managers.
 
-    CommandProcessor.With()
-        .(...)
-        .EventDispatcher(e => {
-            e.UseDependentViewManagerEventDispatcher(newViewManagers)
-                .DependentOn(existingViewManagers);
-        })
-        .Create();
+```C#
+CommandProcessor.With()
+    .(...)
+    .EventDispatcher(e => {
+        e.UseDependentViewManagerEventDispatcher(newViewManagers)
+            .DependentOn(existingViewManagers);
+    })
+    .Create();
+```
 
 The configuration options are similar to those available on the view manager event dispatcher.
