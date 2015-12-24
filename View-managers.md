@@ -6,12 +6,16 @@ Cirqus has view managers for Entity Framework, MS SQL Server, MongoDB, HybridDb 
 
 Let's say you have a view called `MyView`. To persist this view in MongoDB, you could use the following code:
 
-	var mongoDbMyViewManager = new MongoDbViewManager<MyView>("MongoDbConnectionString");
+```C#
+var mongoDbMyViewManager = new MongoDbViewManager<MyView>("MongoDbConnectionString");
+```
 
 The view manager will start working as soon as you register it in an [[Event dispatcher]] with the [[Command Processor]] configuration API.
 
 To load an instance of `MyView`, you could use this:
 
-	var instance = mongoDbMyViewManager.Load("IdOfTheInstance");
+```C#
+var instance = mongoDbMyViewManager.Load("IdOfTheInstance");
+```
 
 Note that the `Delete()` method on the view manager currently doesn't do anything in most view managers. Soft deletes are recommended.
