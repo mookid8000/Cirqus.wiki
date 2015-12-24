@@ -28,31 +28,40 @@ This way, a framework is free to create a fresh instance of an aggregate root an
 
 With Cirqus, you do it like this - create an aggregate root by creating a class that is derived off of `AggregateRoot`, like this:
 
+```C#
     public class Beetroot : AggregateRoot {
     }
+```
 
 Now, when I have a `Beetroot`, I want to be able to squash it - so I add a method that squashes this particular beetroot (and the squashing degree can be varied by supplying a value for the `howMuch` parameter):
 
+```C#
     public class Beetroot : AggregateRoot {
         public void Squash(decimal howMuch) { }
     }
+```
 
 And then the rules state that _we must only mutate ourselves as a consequence of an event_, so we emit an event:
 
+```C#
     public class Beetroot : AggregateRoot {
         public void Squash(decimal howMuch) { 
             Emit(new BeetrootSquashed { SquashingDegree = howMuch });
         }
     }
+```
 
 and we must declare an appropriate domain event in order to be able to do this:
 
+```C#
     public class BeetrootSquashed : DomainEvent<Beetroot> {
         public decimal SquashingDegree { get; set; }
     }
+```
 
 If you run the program we have so far with Cirqus, you'll get an error that tells you that you cannot emit events of a particular type from an aggregate root unless you state your intent by implementing an appropriate `IEmit<>` interface - in this case, we must do it like this:
 
+```C#
     public class Beetroot : AggregateRoot, IEmit<BeetrootSquashed> {
         public void Squash(decimal howMuch) { 
             Emit(new BeetrootSquashed { SquashingDegree = howMuch });
@@ -62,9 +71,11 @@ If you run the program we have so far with Cirqus, you'll get an error that tell
             // in here, we can mutate ourselves!
         }
     }
+```
 
 So, let's imagine a world where beetroots start out with a structural stamina of `1` and then, whenever they're squashed, their stamina is reduced by that number - that world could be implemented like this:
 
+```C#
     public class Beetroot : AggregateRoot, IEmit<BeetrootSquashed> {
         decimal _structuralStamina = 1;
 
@@ -76,11 +87,13 @@ So, let's imagine a world where beetroots start out with a structural stamina of
             _structuralStamina -= e.SquashingDegree;
         }
     }
+```
 
 See how the aggregate root is free to keep a truly `private` variable private as long as it's adhering to the Emit/Apply Pattern? Last thing is that beetroots (in our world) must tell the world when they're completely crushed, which they must do by emitting an appropriate event.
 
 Since we must never emit an event as a consequence of another event, we take advantage of the fact that emitted events are immediately applied, which means that the private `_structuralStamina` has been changed after the first `Emit` - therefore, we extend the beetroot to do this:
 
+```C#
     public class Beetroot : AggregateRoot, 
             IEmit<BeetrootSquashed>,
             IEmit<BeetrootCompletelyCrushed>
@@ -103,6 +116,7 @@ Since we must never emit an event as a consequence of another event, we take adv
         public void Apply(BeetrootCompletelyCrushed e) {
         }
     }
+```
 
 so that an appropriate `BeetrootCompletelyCrushed` is emitted when the stamina is no longer greater than zero.
 
