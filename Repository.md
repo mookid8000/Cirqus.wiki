@@ -6,7 +6,9 @@ This would be the service to decorate though if you wanted to implement some for
 
 To enable snapshot caching, all you have to do is define the maximum amount of cached aggregate roots.
 
-    var processor = CommandProcessor.With().....AggregateRootRepository(conf =>
-    {
-        conf.EnableInMemorySnapshotCaching(123);
-    }).Create();
+```C#
+var processor = CommandProcessor.With().....AggregateRootRepository(conf =>
+{
+    conf.EnableInMemorySnapshotCaching(123);
+}).Create();
+```
