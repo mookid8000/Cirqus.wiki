@@ -1,7 +1,9 @@
 The _Command Processor_ is what makes Cirqus work. It contains all the settings and essential components of Cirqus. As you could guess, the command processor processes commands. Like so:
 
-    var result = processor.ProcessCommand(new MyCommand(someArguments));
-    bool success = result.EventsWereEmitted;
+```C#
+var result = processor.ProcessCommand(new MyCommand(someArguments));
+bool success = result.EventsWereEmitted;
+```
 
 ## Components
 
@@ -27,11 +29,12 @@ The fluent configuration API also allows you to configure some settings for the 
 
 While the command processor is generally used to configure every component of Cirqus, it also has some configuration options itself. Use the `Options()` method to supply them.
 
-
-    var processor = CommandProcessor.With().....Options(opt=>
-    {
-        opt.PurgeExistingViews(true);
-    }).Create();
+```C#
+var processor = CommandProcessor.With().....Options(opt=>
+{
+    opt.PurgeExistingViews(true);
+}).Create();
+```
 
 #### Purge existing views
 
@@ -57,14 +60,15 @@ If you wish, you can add the name of the executed command to the meta data store
 
 As you can read in [[Commands]], an `ExecutableCommand` contains a method that is executed when the command is processed. It's possible to create generic commands from the `Command` base class, but Cirqus doesn't know what to do with them. To let Cirqus know which action it should take when processing such commands, use command mappings. You just use the `Map` method like so:
 
-
-	var mappings = new CommandMappings()
-		.Map<SomeCommand>((context, command) => {
-			context.Load<SomeRoot>(command.SomeRootId).DoStuff();
-		})
-		.Map<AnotherCommand((context, command) => {
-			context.Load<AnotherRoot>(command.AnotherRootId).DoStuff();
-		});
+```C#
+var mappings = new CommandMappings()
+    .Map<SomeCommand>((context, command) => {
+        context.Load<SomeRoot>(command.SomeRootId).DoStuff();
+    })
+    .Map<AnotherCommand((context, command) => {
+        context.Load<AnotherRoot>(command.AnotherRootId).DoStuff();
+    });
+```
 
 The variable above can be put in the `Options` configuration API.
 
@@ -74,14 +78,16 @@ Throughout the application Cirqus converts the names of types to strings and bac
 
 ## Complete configuration example
 
-	var processor = CommandProcessor.With()
-		.Logging(l => l.UseDebug(Logger.Level.Debug))
-		.EventStore(e => e.UseSqlServer("CirqusDemo", "Events"))
-		.EventDispatcher(e => e.UseViewManagerEventDispatcher(viewManagers.ToArray()))
-		.Options(opt =>
-		{
-			opt.PurgeExistingViews(true);
-			opt.SetMaxRetries(5);
-			opt.AddCommandTypeNameToMetadata();
-		})
-		.Create();
+```C#
+var processor = CommandProcessor.With()
+    .Logging(l => l.UseDebug(Logger.Level.Debug))
+    .EventStore(e => e.UseSqlServer("CirqusDemo", "Events"))
+    .EventDispatcher(e => e.UseViewManagerEventDispatcher(viewManagers.ToArray()))
+    .Options(opt =>
+    {
+        opt.PurgeExistingViews(true);
+        opt.SetMaxRetries(5);
+        opt.AddCommandTypeNameToMetadata();
+    })
+    .Create();
+```
