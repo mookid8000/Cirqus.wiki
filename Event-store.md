@@ -17,10 +17,12 @@ which all of the current event store implementations are perfectly capable of do
 ## Examples
 ### Files / SQLite example
 
-    var processor = CommandProcessor.With().EventStore(conf =>
-    {
-        conf.UseFiles("/path/to/event/store/location/");
-    }).Create();
+```C#
+var processor = CommandProcessor.With().EventStore(conf =>
+{
+    conf.UseFiles("/path/to/event/store/location/");
+}).Create();
+```
 
 SQLite has the same configuration parameters, all it needs is the path to the database file.
 
@@ -28,9 +30,11 @@ SQLite has the same configuration parameters, all it needs is the path to the da
 
 SQL Server, PostgreSQL and MongoDB are all configured in the same way. They have an optional boolean at the end to disable automatic table creation.
 
-    var processor = CommandProcessor.With().EventStore(conf =>
-    {
-        conf.UseSqlServer("NameOfConnectionStringOrConnectionStringItself", "NameOfTableWhereEventsShouldGo");
-    }).Create();
+```C#
+var processor = CommandProcessor.With().EventStore(conf =>
+{
+    conf.UseSqlServer("NameOfConnectionStringOrConnectionStringItself", "NameOfTableWhereEventsShouldGo");
+}).Create();
+```
 
 Cirqus will create the events table (unless you supply `false` as the last parameter), so make sure the database user has the right to create new tables.
