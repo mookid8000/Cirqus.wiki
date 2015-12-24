@@ -34,3 +34,36 @@ As you can see, the first half of the steps above are the Command-part of CQRS w
 ## The view locator
 
 Not every view needs every event. How should the event dispatcher know to which view managers it should send its events? Cirqus has the concept of [[Locators]] to solve that problem. A locator defines which types of event it accepts and extracts IDs from those events. Every view needs a locator. You can read more about locators in [[Locators]].
+
+## The view itself
+
+A view is an implementation of the `IViewInstance<>` interface with one or more `ISubscribeTo<>` implementations. The first interface is a generic interface which requires a locator. The `ISubscribeTo<>` interface defines which events can be handled by a view and how they should be handled.
+
+### Example
+
+    public class MyView : IViewInstance<InstancePerAggregateRootLocator>,
+        ISubscribeTo<MyExampleEvent>,
+        ISubscribeTo<AnotherExampleEvent>
+    {
+        public int MyProperty { get; set; }
+		public string SomeOtherProperty { get; set; }
+		
+		public void Handle(IViewContext context, MyExampleEvent domainEvent)
+        {
+            MyProperty = domainEvent.SomePropertyOnTheEvent;
+        }
+
+        public void Handle(IViewContext context, AnotherExampleEvent domainEvent)
+        {
+            SomeOtherProperty = domainEvent.SomePropertyOnTheEvent;
+        }
+
+        public string Id { get; set; }
+        public long LastGlobalSequenceNumber { get; set; }
+    }
+
+The properties `Id` and `LastGlobalSequenceNumber` are part of the `IViewInstance` interface.
+
+In the example above, the view will receive the events `MyExampleEvent` and `AnotherExampleEvent`. It will create a new instance of itself per instance of the aggregate root (see [[Aggregate roots]]) that emits these events. So if these two events were to be emitted by `MyAggregateRoot` and you'd have 2 different instances of `MyAggregateRoot` (so you work with 2 different IDs), then there would be 2 instances of `MyView` stored in the persistence by the [[View managers]].
+
+Note that the instance of the view will not be created until it has emitted its first event. Also, there's [currently](https://github.com/d60/Cirqus/issues/60) no way to delete instances of a view. We recommend using soft deletes like explained in [[Aggregate roots]].
