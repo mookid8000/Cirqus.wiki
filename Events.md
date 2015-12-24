@@ -35,7 +35,7 @@ It can also be used for your own meta-like concerns, like e.g. equipping all eve
 
 and whatever you think could be useful at a later point in time.
 
-## How an event should like
+## How an event should look like
 
 An event is nothing more than a class with a few properties and the _Meta_ collection. It doesn't make sense to have events with methods. The name of an event should say enough about the nature of the event and the _Meta_ collection provides context. Everything else in the event should be data specific to that event. It's recommended to set all the properties in the constructor and the constructor only.
 
