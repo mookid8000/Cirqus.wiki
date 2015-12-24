@@ -7,9 +7,7 @@ This way, an aggregate can and must function as a _consistency barrier_, making 
 Creating an aggregate root with Cirqus is easy: you just create a class that inherits from `AggregateRoot`, like so:
 
 ```C#
-    public class MyRoot : AggregateRoot
-    {
-    }
+public class MyRoot : AggregateRoot { }
 ```
 
 The `AggregateRoot` base class will bring a couple of useful things with it:
@@ -26,15 +24,15 @@ You create a new aggregate root instance either by calling `Create<ThatRoot>("an
 For example like this in an `ExecutableCommand`:
 
 ```C#
-    public class CreateNewRoot : ExecutableCommand
-    {
-        public string RootId { get; set; }
+public class CreateNewRoot : ExecutableCommand
+{
+    public string RootId { get; set; }
 
-        public override void Execute(ICommandContext context)
-        {
-            context.Create<Root>(RootId); //< throws an exception if the root already exists!
-        }
+    public override void Execute(ICommandContext context)
+    {
+        context.Create<Root>(RootId); //< throws an exception if the root already exists!
     }
+}
 ```
 
 It should be noted that the root is _considered as existent if it has emitted an event_ - this also means that, in this case, the only way that the `context.Create` call will actually have an effect, is when the `Created` method of the aggregate root has been overridden to emit an event.
@@ -44,22 +42,22 @@ It should be noted that the root is _considered as existent if it has emitted an
 It's not possible to delete an instance. To achieve this, we recommend using _soft deletes_. You keep track of the instance's state using a boolean or a nullable property and you update this property when the instance should be deleted.
 
 ```C#
-	public class MyRoot: AggregateRoot
-	{
-		private bool _isDeleted;
-		
-		public bool IsDeleted { get { return _isDeleted; } }
-		
-		public void Apply(MyDeleteEvent deleteEvent)
-		{
-			_isDeleted = true;
-		}
-		
-		public void Delete()
-		{
-			Emit(new MyDeleteEvent());
-		}
-	}
+public class MyRoot: AggregateRoot
+{
+    private bool _isDeleted;
+    
+    public bool IsDeleted { get { return _isDeleted; } }
+    
+    public void Apply(MyDeleteEvent deleteEvent)
+    {
+        _isDeleted = true;
+    }
+    
+    public void Delete()
+    {
+        Emit(new MyDeleteEvent());
+    }
+}
 ```
 
 You could also use something like `DateTimeOffset?` so that you can keep track of when the instance was deleted.
