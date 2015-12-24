@@ -9,10 +9,10 @@ With Cirqus, events must be derived from the generic `DomainEvent` class, which 
 An example could be this:
 
 ```C#
-    public class SomethingBadHappened : DomainEvent<SomeRoot>
-    {
-        public double BadnessFactor { get; set; }
-    }
+public class SomethingBadHappened : DomainEvent<SomeRoot>
+{
+    public double BadnessFactor { get; set; }
+}
 ```
 
 which is an event that describes that "something bad happened" including some esoteric information on how bad it was.
@@ -40,17 +40,17 @@ and whatever you think could be useful at a later point in time.
 An event is nothing more than a class with a few properties and the _Meta_ collection. It doesn't make sense to have events with methods. The name of an event should say enough about the nature of the event and the _Meta_ collection provides context. Everything else in the event should be data specific to that event. It's recommended to set all the properties in the constructor and the constructor only.
 
 ```C#
-	public class MyEvent: DomainEvent<MyRoot>
-	{
-		public int MyProperty { get; }
-		public string AnotherProperty { get; }
-		
-		public MyEvent(int someData, string moreData)
-		{
-			MyProperty = someData;
-			AnotherProperty = moreData;
-		}
-	}
+public class MyEvent: DomainEvent<MyRoot>
+{
+    public int MyProperty { get; }
+    public string AnotherProperty { get; }
+    
+    public MyEvent(int someData, string moreData)
+    {
+        MyProperty = someData;
+        AnotherProperty = moreData;
+    }
+}
 ```
 
 Events will be processed by [[Aggregate roots]] and [[View managers]].
