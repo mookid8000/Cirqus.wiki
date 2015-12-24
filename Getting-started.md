@@ -10,7 +10,7 @@ Before an action can be applied, the aggregate root has to be constructed. Cirqu
 
 ## Views and view managers
 
-The other part of CQRS is querying data. It's not recommended to just load an aggregate root. With this approach, you'd have to wait before the aggregate root is hydrated (a new object is created an all events are replayed on this object).
+The other part of CQRS is querying data. It's not recommended to just load an aggregate root. With this approach, you'd have to wait before the aggregate root is hydrated (a new object is created and all events are replayed on this object).
 
 Cirqus has a concept of views and view managers to tackle this problem. A view is literally a view of your aggregate root. It can even contain information from multiple roots or just contain a part of the information.
 
