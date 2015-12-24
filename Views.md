@@ -41,26 +41,28 @@ A view is an implementation of the `IViewInstance<>` interface with one or more 
 
 ### Example
 
-    public class MyView : IViewInstance<InstancePerAggregateRootLocator>,
-        ISubscribeTo<MyExampleEvent>,
-        ISubscribeTo<AnotherExampleEvent>
+```C#
+public class MyView : IViewInstance<InstancePerAggregateRootLocator>,
+    ISubscribeTo<MyExampleEvent>,
+    ISubscribeTo<AnotherExampleEvent>
+{
+    public int MyProperty { get; set; }
+    public string SomeOtherProperty { get; set; }
+    
+    public void Handle(IViewContext context, MyExampleEvent domainEvent)
     {
-        public int MyProperty { get; set; }
-		public string SomeOtherProperty { get; set; }
-		
-		public void Handle(IViewContext context, MyExampleEvent domainEvent)
-        {
-            MyProperty = domainEvent.SomePropertyOnTheEvent;
-        }
-
-        public void Handle(IViewContext context, AnotherExampleEvent domainEvent)
-        {
-            SomeOtherProperty = domainEvent.SomePropertyOnTheEvent;
-        }
-
-        public string Id { get; set; }
-        public long LastGlobalSequenceNumber { get; set; }
+        MyProperty = domainEvent.SomePropertyOnTheEvent;
     }
+
+    public void Handle(IViewContext context, AnotherExampleEvent domainEvent)
+    {
+        SomeOtherProperty = domainEvent.SomePropertyOnTheEvent;
+    }
+
+    public string Id { get; set; }
+    public long LastGlobalSequenceNumber { get; set; }
+}
+```
 
 The properties `Id` and `LastGlobalSequenceNumber` are part of the `IViewInstance` interface.
 
