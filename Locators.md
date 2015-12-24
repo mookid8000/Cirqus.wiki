@@ -10,7 +10,9 @@ When you model a view, you implement the generic `IViewInstance<>` interface, cl
 
 The view locator is the thing that partitions the event stream, i.e. splits it into a number of logically separate streams. One natural way to do that is by aggregate root ID, which can be done with the built-in `InstancePerAggregateRootLocator` like this:
 
-    public class MyView : IViewInstance<InstancePerAggregateRootLocator> { ... }
+```C#
+public class MyView : IViewInstance<InstancePerAggregateRootLocator> { ... }
+```
 
 which will cause and instance of `MyView` to be created/updated for each aggregate root ID encountered as the events are streaming.
 
@@ -20,14 +22,18 @@ Another (pretty boring) built-in view locator is the `GlobalInstanceLocator`, wh
 
 The way the event stream is partitioned, is by having the view locator return a "partition key" for each event. In fact, it's possible to return multiple keys as the view locator abstract method has the following signature:
 
-    protected abstract IEnumerable<string> GetViewIds(IViewContext context, DomainEvent e);
+```C#
+protected abstract IEnumerable<string> GetViewIds(IViewContext context, DomainEvent e);
+```
 
 So, as you can see, the view locator can return any number of IDs for each domain event. As an example on how this can be done, check out the implementation from `InstancePerAggregateRootLocator`:
 
-    protected override IEnumerable<string> GetViewIds(IViewContext context, DomainEvent e)
-    {
-        return new[] {e.Meta[DomainEvent.MetadataKeys.AggregateRootId]};
-    }
+```C#
+protected override IEnumerable<string> GetViewIds(IViewContext context, DomainEvent e)
+{
+    return new[] {e.Meta[DomainEvent.MetadataKeys.AggregateRootId]};
+}
+```
 
 which causes the event stream to be partitioned by aggregate root ID.
 
@@ -39,37 +45,41 @@ If the built-in locators wouldn't suffice, it's quite easy to create your own vi
 
 ### Example
 
-	private class RoomLocator : HandlerViewLocator,
-            IGetViewIdsFor<RoomAddedEvent>,
-            IGetViewIdsFor<RoomRemovedEvent>
+```C#
+private class RoomLocator : HandlerViewLocator,
+        IGetViewIdsFor<RoomAddedEvent>,
+        IGetViewIdsFor<RoomRemovedEvent>
+    {
+        public IEnumerable<string> GetViewIds(IViewContext context, RoomAddedEvent e)
         {
-            public IEnumerable<string> GetViewIds(IViewContext context, RoomAddedEvent e)
-            {
-                yield return e.RoomId;
-            }
-
-            public IEnumerable<string> GetViewIds(IViewContext context, RoomRemovedEvent e)
-            {
-                yield return e.RoomId;
-            }
+            yield return e.RoomId;
         }
+
+        public IEnumerable<string> GetViewIds(IViewContext context, RoomRemovedEvent e)
+        {
+            yield return e.RoomId;
+        }
+    }
+```
 
 The view that works with this locator will then look like this:
 
-	public class RoomView : IViewInstance<RoomLocator>,
-            ISubscribeTo<RoomAddedEvent>,
-            ISubscribeTo<RoomRemovedEvent>
+```C#
+public class RoomView : IViewInstance<RoomLocator>,
+        ISubscribeTo<RoomAddedEvent>,
+        ISubscribeTo<RoomRemovedEvent>
+{
+    public void Handle(IViewContext context, RoomAddedEvent domainEvent)
     {
-        public void Handle(IViewContext context, RoomAddedEvent domainEvent)
-        {
-            // do something with the event and/or the context
-        }
-
-        public void Handle(IViewContext context, RoomRemovedEvent domainEvent)
-        {
-            // do something with the event and/or the context
-        }
-
-        public string Id { get; set; }
-        public long LastGlobalSequenceNumber { get; set; }	
+        // do something with the event and/or the context
     }
+
+    public void Handle(IViewContext context, RoomRemovedEvent domainEvent)
+    {
+        // do something with the event and/or the context
+    }
+
+    public string Id { get; set; }
+    public long LastGlobalSequenceNumber { get; set; }	
+}
+```
