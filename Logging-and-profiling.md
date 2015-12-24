@@ -8,10 +8,12 @@ You can obtain a decent amount of information using Cirqus' logging facilities. 
 
 The logger is configured in the command processor and is used globally throughout the application.
 
-    var processor = CommandProcessor.With().....Logging(conf =>
-    {
-        conf.UseConsole(Logger.Level.Info);
-    }).Create();
+```C#
+var processor = CommandProcessor.With().....Logging(conf =>
+{
+    conf.UseConsole(Logger.Level.Info);
+}).Create();
+```
 
 ### Logging levels
 
@@ -37,29 +39,33 @@ To create your own logger, create a class that implements `Logger` and another c
 
 This is the factory for the `DebugLogger`:
 
-    public class DebugLoggerFactory: CirqusLoggerFactory
+```C#
+public class DebugLoggerFactory: CirqusLoggerFactory
+{
+    readonly Logger.Level _minLevel;
+
+    public DebugLoggerFactory(Logger.Level minLevel = Logger.Level.Debug)
     {
-        readonly Logger.Level _minLevel;
-
-        public DebugLoggerFactory(Logger.Level minLevel = Logger.Level.Debug)
-        {
-            _minLevel = minLevel;
-        }
-
-        public override Logger GetLogger(Type ownerType)
-        {
-            return new DebugLogger(ownerType, _minLevel);
-        }
+        _minLevel = minLevel;
     }
+
+    public override Logger GetLogger(Type ownerType)
+    {
+        return new DebugLogger(ownerType, _minLevel);
+    }
+}
+```
 
 As you can see, there isn't much to it. The `Logger` itself are just a few methods per log level.
 
 To configure the custom logger in the command processor, use the `Use` method.
 
-	var processor = CommandProcessor.With()....Logging(conf =>
-		{
-			conf.Use(new MyCustomLoggerFactory(Logger.Level.Info))
-		}).Create();
+```C#
+var processor = CommandProcessor.With()....Logging(conf =>
+    {
+        conf.Use(new MyCustomLoggerFactory(Logger.Level.Info))
+    }).Create();
+```
 
 ## Profiling
 
@@ -69,10 +75,12 @@ Profiling lets you analyze how fast Cirqus is able to hydrate an aggregate root.
 
 You can configure a profiler with the `Options` configuration in the [[Command Processor]].
 
-    var processor = CommandProcessor.With()....Options(opt =>
-	{
-		opt.AddProfiler(new MyProfiler());
-	})).Create();
+```C#
+var processor = CommandProcessor.With()....Options(opt =>
+{
+    opt.AddProfiler(new MyProfiler());
+})).Create();
+```
 
 The `MyProfiler` class in the code above should be an implementation of the `IProfiler` interface. It contains a few methods with types, timespans and identifiers so you can easily log how long some actions took.
 
@@ -92,12 +100,14 @@ he interface to implement is `IViewManagerProfiler`. This interface contains a s
 
 To configure the profiler, use the fluent configuration API on the event dispatcher.
 
-    CommandProcessor.With()
-        .(...)
-        .EventDispatcher(e => {
-            e.UseViewManagerEventDispatcher(views).WithProfiler(new MyProfiler());
-        })
-        .Create();
+```C#
+CommandProcessor.With()
+    .(...)
+    .EventDispatcher(e => {
+        e.UseViewManagerEventDispatcher(views).WithProfiler(new MyProfiler());
+    })
+    .Create();
+```
 
 The method above is only available on the built-in event dispatchers.
 
