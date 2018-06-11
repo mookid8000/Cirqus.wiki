@@ -75,7 +75,17 @@ public class Beetroot : AggregateRoot, IEmit<BeetrootSquashed> {
 So, let's imagine a world where beetroots start out with a structural stamina of `1` and then, whenever they're squashed, their stamina is reduced by that number - that world could be implemented like this:
 
 ```C#
+    public class Beetroot : AggregateRoot, IEmit<BeetrootSquashed> {
+        decimal _structuralStamina = 1;
 
+        public void Squash(decimal howMuch) { 
+            Emit(new BeetrootSquashed { SquashingDegree = howMuch });
+        }
+
+        public void Apply(BeetrootSquashed e) {
+            _structuralStamina -= e.SquashingDegree;
+        }
+    }
 ```
 
 See how the aggregate root is free to keep a truly `private` variable private as long as it's adhering to the Emit/Apply Pattern? Last thing is that beetroots (in our world) must tell the world when they're completely crushed, which they must do by emitting an appropriate event.
