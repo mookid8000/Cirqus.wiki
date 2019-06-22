@@ -26,7 +26,7 @@ The way the event stream is partitioned, is by having the view locator return a 
 protected abstract IEnumerable<string> GetViewIds(IViewContext context, DomainEvent e);
 ```
 
-So, as you can see, the view locator can return any number of IDs for each domain event. As an example on how this can be done, check out the implementation from `InstancePerAggregateRootLocator`:
+So, as you can see, the view locator can return any number of IDs for each domain event. Each Id is used to create/update their respective IViewInstances. As an example on how this can be done, check out the implementation from `InstancePerAggregateRootLocator`:
 
 ```C#
 protected override IEnumerable<string> GetViewIds(IViewContext context, DomainEvent e)
